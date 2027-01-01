@@ -1,0 +1,440 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Something For You ♡</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #e9dfcd;
+    color: #493e35;
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+    padding: 35px 18px;
+}
+
+/* Paper background */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: .22;
+    background-image: url("https://www.transparenttextures.com/patterns/natural-paper.png");
+    z-index: -1;
+}
+
+.scrapbook {
+    max-width: 950px;
+    min-height: 650px;
+    margin: auto;
+    background: #f8f1e5;
+    border: 1px solid #d6c8b3;
+    box-shadow: 0 15px 45px #59473520;
+    padding: 45px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Decorative details */
+.tape {
+    position: absolute;
+    width: 105px;
+    height: 29px;
+    background: #d6bba0aa;
+    transform: rotate(-9deg);
+    top: 15px;
+    left: 42%;
+    z-index: 5;
+}
+
+.sticker {
+    position: absolute;
+    font-size: 35px;
+    opacity: .85;
+}
+
+.star-one {
+    top: 110px;
+    right: 75px;
+    transform: rotate(15deg);
+}
+
+.star-two {
+    bottom: 110px;
+    left: 55px;
+    transform: rotate(-15deg);
+}
+
+.heart {
+    top: 260px;
+    right: 100px;
+    font-size: 25px;
+}
+
+.top-note {
+    font-family: 'Caveat', cursive;
+    font-size: 21px;
+    color: #9b7964;
+    transform: rotate(-3deg);
+    margin-bottom: 35px;
+}
+
+.heading {
+    text-align: center;
+    margin-top: 25px;
+}
+
+.heading h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(38px, 7vw, 68px);
+    font-weight: 500;
+    color: #795a48;
+    line-height: 1.2;
+}
+
+.heading h1 span {
+    font-style: italic;
+    color: #b77e75;
+}
+
+.heading p {
+    font-family: 'Caveat', cursive;
+    font-size: 25px;
+    margin-top: 12px;
+    color: #927765;
+}
+
+/* Photo section */
+.photo-area {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    margin: 55px auto 45px;
+    flex-wrap: wrap;
+}
+
+.polaroid {
+    width: 150px;
+    background: white;
+    padding: 10px 10px 35px;
+    box-shadow: 2px 6px 12px #00000020;
+    transform: rotate(-7deg);
+}
+
+.polaroid:nth-child(2) {
+    transform: rotate(5deg) translateY(-12px);
+}
+
+.polaroid:nth-child(3) {
+    transform: rotate(-3deg);
+}
+
+.polaroid img {
+    width: 100%;
+    height: 145px;
+    object-fit: cover;
+    background: #ddd0bf;
+}
+
+.polaroid p {
+    font-family: 'Caveat', cursive;
+    text-align: center;
+    font-size: 18px;
+    margin-top: 8px;
+}
+
+/* Input area */
+.input-section {
+    max-width: 450px;
+    margin: auto;
+    text-align: center;
+}
+
+.input-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+.input-section > p {
+    font-family: 'Caveat', cursive;
+    font-size: 21px;
+    color: #977b69;
+    margin-bottom: 20px;
+}
+
+.input-wrapper {
+    display: flex;
+    background: #fffdf8;
+    border: 1px solid #cdbba8;
+    border-radius: 4px;
+    padding: 6px;
+    box-shadow: 0 4px 12px #0000000a;
+}
+
+.input-wrapper input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    padding: 13px;
+    font-family: 'Caveat', cursive;
+    font-size: 22px;
+    color: #594638;
+}
+
+.input-wrapper input::placeholder {
+    color: #b7a596;
+}
+
+.input-wrapper button {
+    background: #967565;
+    color: white;
+    border: none;
+    padding: 0 20px;
+    font-size: 14px;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.input-wrapper button:hover {
+    background: #765747;
+}
+
+#error {
+    font-family: 'Caveat', cursive;
+    font-size: 20px;
+    color: #b36d6d;
+    margin-top: 12px;
+    min-height: 25px;
+}
+
+.bottom-note {
+    text-align: center;
+    font-family: 'Caveat', cursive;
+    font-size: 20px;
+    color: #aa9380;
+    margin-top: 55px;
+}
+
+@media(max-width: 600px) {
+    body {
+        padding: 12px;
+    }
+
+    .scrapbook {
+        padding: 30px 18px;
+        min-height: 700px;
+    }
+
+    .photo-area {
+        gap: 12px;
+        margin: 45px auto;
+    }
+
+    .polaroid {
+        width: 115px;
+        padding: 7px 7px 25px;
+    }
+
+    .polaroid img {
+        height: 110px;
+    }
+
+    .polaroid p {
+        font-size: 15px;
+    }
+
+    .star-one {
+        right: 15px;
+    }
+
+    .heart {
+        right: 20px;
+    }
+
+    .star-two {
+        left: 10px;
+    }
+
+    .tape {
+        left: 38%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<main class="scrapbook">
+
+    <div class="tape"></div>
+
+    <div class="sticker star-one">✦</div>
+    <div class="sticker star-two">✧</div>
+    <div class="sticker heart">♡</div>
+
+    <div class="top-note">
+        little memories, little moments...
+    </div>
+
+    <header class="heading">
+        <h1>Happy new year<br><span>my dear friend.</span></h1>
+        <p>I hope we can spend yet another year full of joy♡</p>
+    </header>
+
+    <section class="photo-area">
+
+        <div class="polaroid">
+            <img src="wish.jpeg" alt="p1">
+        </div>
+
+        <div class="polaroid">
+            <img src="blkhr.jpeg" alt="Flowers">
+        </div>
+
+        <div class="polaroid">
+            <img src="meow.jpeg" alt="meow">
+        </div>
+
+    </section>
+
+    <section class="input-section">
+
+        <h2>A special Wish for you☆</h2>
+        <p>enter your name. magic happens (if you're on of my people) :p</p>
+
+        <div class="input-wrapper">
+            <input
+                type="text"
+                id="nameInput"
+                placeholder="Write your name here..."
+                autocomplete="off"
+            >
+
+            <button onclick="findPerson()">Open ♡</button>
+        </div>
+
+        <p id="error"></p>
+
+    </section>
+
+    <footer class="bottom-note">
+        made with a little love and a lot of memories ♡
+    </footer>
+
+</main>
+
+<script>
+
+// PERSON DATABASE
+// Add names and their alt names here.
+
+const people = {
+
+    "shree": {
+        aliases: ["shree", "masha", "misu", "mama"],
+        path: "shree.html"
+    },
+
+    "nevada": {
+        aliases: ["anya", "nevada", "ani", "anyaa"],
+        path: "anya.html"
+    },
+
+    "ayse": {
+        aliases: ["turbbaba", "ayşe", "ayshe", "granny"],
+        path: "granny.html"
+    },
+
+    "sahib": {
+        aliases: ["sahib", "vanquisher", "monarch"],
+        path: "sahib.html"
+    },
+
+    "jigisha": {
+        aliases: ["jiji", "witch", "evil witchy"],
+        path: "jigisha.html"
+    },
+
+   "anastasia": {
+        aliases: ["anasthasia", "ana", "Anastasia", "lily", "riya", "anastsia"],
+        path: "anastasia.html"
+    },
+
+    "etho": {
+        aliases: ["vrinda", "etho", "eveeny", "popa", "daddy etho"],
+        path: "etho.html"
+    },
+
+    "meenal": {
+        aliases: ["meenal", "MEENAL", "Meenal"],
+        path: "meenal.html"
+    },
+
+};
+
+// NAME SEARCH
+function findPerson() {
+
+    const input = document
+        .getElementById("nameInput")
+        .value
+        .trim()
+        .toLowerCase()
+        .replace(/\s+/g, " ");
+
+    const error = document.getElementById("error");
+
+    error.textContent = "";
+
+    if (!input) {
+        error.textContent = "You forgot to write your name! ♡";
+        return;
+    }
+
+    for (const person of Object.values(people)) {
+
+        if (person.aliases.includes(input)) {
+
+            window.location.href = person.path;
+            return;
+
+        }
+
+    }
+
+    error.textContent = "Hmm... I couldn't find you. Try another name ♡";
+
+}
+
+// Allow Enter key
+document.getElementById("nameInput")
+    .addEventListener("keydown", function(event) {
+
+        if (event.key === "Enter") {
+            findPerson();
+        }
+
+    });
+
+</script>
+
+</body>
+</html>
